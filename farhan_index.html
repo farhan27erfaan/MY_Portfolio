@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsudeen Farhan F — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F2EC;
+    --ink:#221C1A;
+    --ink-soft:#5C534C;
+    --accent:#C1502E;     /* clay/rust — UI/design warmth */
+    --accent-deep:#8C3A1F;
+    --teal:#1F6E66;       /* dev/technical counterpoint */
+    --line:#DCD6C8;
+    --panel:#FFFFFF;
+    --maxw:920px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--accent-deep); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  h1,h2,h3{font-family:'Sora', sans-serif; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    border-bottom:1px solid var(--line);
+    padding:72px 0 48px;
+  }
+
+  .frame-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent-deep);
+    border:1px solid var(--accent);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .frame-tag::before{content:"◆"; color:var(--teal); font-size:10px;}
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 150px;
+    gap:36px;
+    align-items:start;
+  }
+
+  .hero h1{
+    font-size:clamp(2.3rem, 5vw, 3.3rem);
+    line-height:1.05;
+    margin-bottom:14px;
+  }
+
+  .hero .role{
+    font-size:1.02rem;
+    color:var(--accent-deep);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+
+  .hero p.summary{
+    max-width:560px;
+    color:var(--ink-soft);
+    font-size:1rem;
+  }
+
+  .avatar{
+    width:140px; height:140px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--panel);
+    box-shadow:0 0 0 1px var(--line), 0 8px 24px -10px rgba(0,0,0,0.25);
+  }
+
+  .contact-row{
+    margin-top:28px;
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .contact-row a{color:var(--ink);}
+  .contact-row span{color:var(--line);}
+
+  /* interest chips */
+  .interest-row{
+    margin-top:18px;
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .interest-row span{
+    font-size:12px;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--teal);
+    border:1px solid var(--teal);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:44px 0;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:26px;
+  }
+
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+    border:1px solid var(--line);
+    padding:3px 8px;
+  }
+
+  .section-head h2{
+    font-size:1.42rem;
+    color:var(--ink);
+  }
+
+  /* ---------- ENTRY ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:22px;
+    padding:18px 0;
+    border-top:1px dashed var(--line);
+  }
+  .entry:first-of-type{border-top:none; padding-top:0;}
+
+  .entry-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    padding-top:3px;
+  }
+
+  .entry-title{
+    font-weight:600;
+    font-size:1.02rem;
+    margin-bottom:4px;
+  }
+  .entry-sub{
+    color:var(--accent-deep);
+    font-size:0.9rem;
+    font-weight:500;
+    margin-bottom:8px;
+  }
+  .entry-body ul{
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    max-width:620px;
+    padding-left:18px;
+  }
+  .entry-body ul li{margin-bottom:4px;}
+  .entry-body p{
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    max-width:620px;
+  }
+
+  .stack{
+    margin-top:12px;
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .stack span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--teal);
+    background:rgba(31,110,102,0.08);
+    border:1px solid rgba(31,110,102,0.3);
+    padding:3px 8px;
+    border-radius:3px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:24px;
+  }
+  .skill-block h3{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--accent);
+    margin-bottom:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:500;
+  }
+  .skill-block p{
+    color:var(--ink);
+    font-size:0.98rem;
+  }
+
+  /* ---------- ACHIEVEMENTS / CERTS ---------- */
+  .achieve{
+    border-top:1px dashed var(--line);
+    padding:16px 0;
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:22px;
+  }
+  .achieve:first-of-type{border-top:none; padding-top:0;}
+  .achieve-org{font-weight:600; font-size:0.98rem; margin-bottom:3px;}
+  .achieve-desc{color:var(--ink-soft); font-size:0.93rem;}
+  .achieve-date{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft); padding-top:3px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:40px 0 60px;
+    text-align:center;
+  }
+  footer .stamp{
+    display:inline-block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--accent-deep);
+    border:1px solid var(--accent);
+    padding:8px 18px;
+    border-radius:999px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  footer p{color:var(--ink-soft); font-size:0.9rem;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr;}
+    .avatar{order:-1; width:96px; height:96px;}
+    .entry, .achieve{grid-template-columns:1fr; gap:6px;}
+    header.hero{padding:48px 0 36px;}
+    .wrap{padding:0 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="frame-tag">Open to opportunities</span>
+    <div class="hero-grid">
+      <div>
+        <h1>Samsudeen Farhan F</h1>
+        <div class="role">CS &amp; Business Systems Student — UI/UX Design meets Applied AI</div>
+        <p class="summary">
+          Engineering student who moves comfortably between interface design and backend logic —
+          from prototyping booking flows in Figma to building MERN platforms and real-time detection
+          systems in Python. Final-year B.Tech CSBS student at Dr.N.G.P. Institute of Technology, CGPA 8.07.
+        </p>
+        <div class="contact-row">
+          <a href="mailto:farhanerfaan@gmail.com">farhanerfaan@gmail.com</a>
+          <span>/</span>
+          <a href="tel:+919345877767">+91 93458 77767</a>
+          <span>/</span>
+          <span>Coimbatore, TN</span>
+          <span>/</span>
+          <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+          <span>/</span>
+          <a href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="interest-row">
+          <span>Python Developer</span>
+          <span>AI Engineer</span>
+          <span>Data Analyst</span>
+          <span>UI/UX Designer</span>
+        </div>
+      </div>
+      <img class="avatar" src="profile.jpg" alt="Portrait of Samsudeen Farhan F">
+    </div>
+  </div>
+</header>
+
+<section id="internship">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Internship</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">2025</div>
+      <div>
+        <div class="entry-title">Sri Nandha Infotech, Coimbatore</div>
+        <div class="entry-sub">UI/UX Design Intern</div>
+        <div class="entry-body">
+          <ul>
+            <li>Designed a train ticket booking mobile app UI in Figma with an intuitive, easy-to-use interface.</li>
+            <li>Built screens for registration, login, train search, quota selection, seat selection, and e-ticket generation.</li>
+            <li>Developed interactive prototypes with destination-based search and detailed train info to improve usability.</li>
+          </ul>
+        </div>
+        <div class="stack"><span>Figma</span><span>Prototyping</span><span>UI Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">—</div>
+      <div>
+        <div class="entry-title">Alumni Data Management System</div>
+        <div class="entry-body">
+          <ul>
+            <li>Centralized platform for managing and maintaining alumni and student information efficiently.</li>
+            <li>Role-based access via dedicated Student, Alumni, and Admin login modules with secure authentication.</li>
+            <li>Automated transition of student profiles into alumni profiles upon graduation.</li>
+          </ul>
+        </div>
+        <div class="stack"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span></div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date mono">—</div>
+      <div>
+        <div class="entry-title">Potholes Detection and Sound Alert System</div>
+        <div class="entry-body">
+          <ul>
+            <li>Real-time pothole detection system to improve driving safety by identifying road surface defects.</li>
+            <li>Integrated webcam input with an automated sound alert mechanism for immediate driver warnings.</li>
+            <li>Evaluated and refined detection for better accuracy and responsiveness in practical scenarios.</li>
+          </ul>
+        </div>
+        <div class="stack"><span>Python</span><span>Google Colab</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Education</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-date mono">2023–27</div>
+      <div>
+        <div class="entry-title">Dr.N.G.P. Institute of Technology, Coimbatore</div>
+        <div class="entry-sub">B.Tech Computer Science &amp; Business Systems</div>
+        <div class="entry-body"><p>CGPA: 8.07</p></div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="entry-date mono">2023</div>
+      <div>
+        <div class="entry-title">Bharath Montessori Matric Higher Secondary School, Tenkasi</div>
+        <div class="entry-sub">HSC</div>
+        <div class="entry-body"><p>82%</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h3>Programming</h3>
+        <p>Python, Java</p>
+      </div>
+      <div class="skill-block">
+        <h3>Frontend</h3>
+        <p>HTML, CSS, JavaScript</p>
+      </div>
+      <div class="skill-block">
+        <h3>Backend</h3>
+        <p>Spring Boot</p>
+      </div>
+      <div class="skill-block">
+        <h3>Database</h3>
+        <p>MySQL</p>
+      </div>
+      <div class="skill-block">
+        <h3>Tools</h3>
+        <p>GitHub, Figma, Canva</p>
+      </div>
+      <div class="skill-block">
+        <h3>Languages</h3>
+        <p>Tamil, English</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="achieve">
+      <div class="achieve-date mono">2025</div>
+      <div>
+        <div class="achieve-org">Cloud Computing — NPTEL</div>
+      </div>
+    </div>
+    <div class="achieve">
+      <div class="achieve-date mono">2024</div>
+      <div>
+        <div class="achieve-org">Agile — Simplilearn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <h2>Achievements &amp; Activities</h2>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">2025</div>
+      <div>
+        <div class="achieve-org">ICT Hackathon — Finalist</div>
+        <div class="achieve-desc">Reached the finals among 300 competing teams.</div>
+      </div>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">2025</div>
+      <div>
+        <div class="achieve-org">Sunhacks Maharashtra Hackathon — Finalist</div>
+        <div class="achieve-desc">Reached the finals among 1,000 competing teams.</div>
+      </div>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">—</div>
+      <div>
+        <div class="achieve-org">IEEE International Conference</div>
+        <div class="achieve-desc">Presented the research paper "Smart AI Based Centralized Alumni Data Management System."</div>
+      </div>
+    </div>
+
+    <div class="achieve">
+      <div class="achieve-date mono">—</div>
+      <div>
+        <div class="achieve-org">Kongu Engineering College</div>
+        <div class="achieve-desc">Participated in a coding contest, sharpening algorithmic thinking and problem-solving.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="stamp">Samsudeen Farhan F</div>
+    <p>Coimbatore, Tamil Nadu &nbsp;·&nbsp; farhanerfaan@gmail.com &nbsp;·&nbsp; +91 93458 77767</p>
+  </div>
+</footer>
+
+</body>
+</html>
